@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALLGPT Beta</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0d1117; color: white; text-align: center; }
+        h1 { color: #00ffcc; }
+        #chat-box { width: 90%; max-width: 500px; height: 300px; background: #161b22; margin: auto; padding: 10px; overflow-y: auto; border-radius: 8px; }
+        input { width: 70%; padding: 10px; margin-top: 10px; border: none; border-radius: 5px; }
+        button { padding: 10px; border: none; border-radius: 5px; background: #00ffcc; cursor: pointer; }
+        button:hover { background: #00ccaa; }
+    </style>
+</head>
+<body>
+    <h1>CALLGPT Beta</h1>
+    <div id="chat-box"></div>
+    <input type="text" id="user-input" placeholder="Mesaj yaz...">
+    <button onclick="sendMessage()">Gönder</button>
+    <button onclick="startVoice()">🎤 Sesli Konuş</button>
+
+    <script>
+        const chatBox = document.getElementById("chat-box");
+
+        function sendMessage() {
+            let input = document.getElementById("user-input");
+            if (input.value.trim() === "") return;
+            chatBox.innerHTML += "<p><b>Sen:</b> " + input.value + "</p>";
+            chatBox.innerHTML += "<p><b>CALLGPT:</b> Bu beta sürümünde cevaplar hazır değil.</p>";
+            input.value = "";
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function startVoice() {
+            alert("Sesli konuşma özelliği beta sürümünde devre dışı.");
+        }
+    </script>
+</body>
+</html>
